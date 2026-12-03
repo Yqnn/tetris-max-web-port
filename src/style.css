@@ -75,7 +75,7 @@ body:has(.side-panel-wrapper.collapsed:not(:hover)) .main-container {
   .controls-help {
     display: none;
   }
-  .controls-row:nth-last-child(-n + 3) {
+  .controls-row:nth-last-child(-n + 2) {
     border-bottom: none !important;
   }
 }
@@ -109,6 +109,7 @@ body:has(.side-panel-wrapper.collapsed:not(:hover)) .main-container {
   bottom: 0;
   width: 30px;
   overflow-x: hidden;
+  z-index: 300;
 }
 
 
@@ -139,6 +140,11 @@ body:has(.side-panel-wrapper.collapsed:not(:hover)) .main-container {
     height: 80px;
     background: rgba(255, 255, 255, 0.6);
     border-radius: 2px;
+    display: none;
+    pointer-events: none;
+  }
+  .side-panel-wrapper.collapsed:not(:hover)::after {
+    display: block;
   }
 }
 
@@ -149,16 +155,26 @@ body:has(.side-panel-wrapper.collapsed:not(:hover)) .main-container {
   right: 0;
   bottom: 0;
   color: #000000;
-  padding: 12px;
+  padding: 0;
   display: flex;
   flex-direction: column;
+  gap: 0;
   min-width: 180px;
+  width: 180px;
   font-size: 11px;
   background-color: #FFFFFF;
   border-left: 1px solid #000000;
+  overflow: hidden;
 }
 .enable-transition .side-panel {
   transition: transform 0.2s ease;
+}
+
+.side-panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
 }
 
 .side-panel::before {
@@ -168,6 +184,7 @@ body:has(.side-panel-wrapper.collapsed:not(:hover)) .main-container {
   left: 0;
   right: 0;
   bottom: 0;
+  pointer-events: none;
   border-left: 1px solid #BBBBBB;
 }
 
@@ -226,6 +243,22 @@ body:has(.side-panel-wrapper.collapsed:not(:hover)) .main-container {
   padding-top: 12px;
 }
 
+.side-separator {
+  height: 0;
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px solid #999999;
+}
+
+.controls-row:has(+ .side-separator) {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.side-separator + .controls-row {
+  padding-top: 0;
+}
+
 /* Mac OS 9 style button */
 .game-btn {
   padding: 3px 20px;
@@ -268,6 +301,32 @@ body:has(.side-panel-wrapper.collapsed:not(:hover)) .main-container {
   cursor: default;
   border: 1px solid #888888;
   box-shadow: none;
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+  padding: 3px 7px;
+}
+
+.menu-check {
+  display: inline-block;
+  width: 10px;
+  font-size: 11px;
+  line-height: 1;
+  visibility: hidden;
+}
+
+.menu-toggle[aria-pressed='true'] .menu-check {
+  visibility: visible;
+}
+
+.menu-state {
+  margin-left: auto;
+  color: #555555;
+  font-size: 10px;
 }
 
 /* Mac OS 9 default/primary button style (thick rounded black border with 3D ring) */
@@ -597,11 +656,10 @@ body.bw .highscore-modal-tetromino {
 }
 
 .footer {
-  position: absolute;
-  left:1px;
-  right:0;
-  height:24px;
-  bottom:0px;
+  position: static;
+  flex-shrink: 0;
+  width: 100%;
+  height: 24px;
   background-color: #DDDDDD;
   font-size: 11px;
   display: flex;

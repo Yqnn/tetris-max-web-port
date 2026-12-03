@@ -49,7 +49,12 @@ function getInput(id: 'highScoreNameInput'): HTMLInputElement {
 }
 
 function getElement(
-  id: 'highScoreModalOverlay' | 'sidePanelWrapper' | 'mobileControls'
+  id:
+    | 'highScoreModalOverlay'
+    | 'sidePanelWrapper'
+    | 'mobileControls'
+    | 'soundState'
+    | 'musicState'
 ): HTMLElement {
   return document.getElementById(id) as HTMLElement;
 }
@@ -118,11 +123,12 @@ export const setSettingsUI = ({
   level,
 }: Partial<Settings>) => {
   if (isMusicOn !== undefined) {
-    getButton('musicBtn').textContent = 'Music: ' + (isMusicOn ? 'ON' : 'OFF');
+    getButton('musicBtn').setAttribute('aria-pressed', String(isMusicOn));
+    getElement('musicState').textContent = isMusicOn ? 'On' : 'Off';
   }
   if (isSoundOn !== undefined) {
-    getButton('soundBtn').textContent =
-      'Sound Effects: ' + (isSoundOn ? 'ON' : 'OFF');
+    getButton('soundBtn').setAttribute('aria-pressed', String(isSoundOn));
+    getElement('soundState').textContent = isSoundOn ? 'On' : 'Off';
   }
   if (piecesStyle !== undefined) {
     getSelect('piecesSelect').value = piecesStyle;
