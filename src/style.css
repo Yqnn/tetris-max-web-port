@@ -175,6 +175,13 @@ body:has(.side-panel-wrapper.collapsed:not(:hover)) .main-container {
   min-height: 0;
   overflow-y: auto;
   padding: 12px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.side-panel-scroll * {
+  touch-action: pan-y;
 }
 
 .side-panel::before {
